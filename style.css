@@ -1,0 +1,321 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial;
+  touch-action: none;
+}
+
+/* MAP */
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+/* SEARCH */
+#searchBar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+#searchBar input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+#searchBar button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #1e90ff;
+  color: white;
+}
+
+/* CONTROLS */
+#controls {
+  position: absolute;
+  right: 12px;
+  bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+#controls button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.75);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#controls button .icon {
+  width: 24px;
+  height: 24px;
+}
+
+#controls button.active {
+  background: #1e90ff;
+}
+
+/* NAV BAR */
+#navInfo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: rgba(0,0,0,0.85);
+  color: white;
+  font-size: 14px;
+}
+
+#steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#steps .icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+#steps span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* SPEED */
+#speedCircle {
+  position: absolute;
+  left: 15px;
+  bottom: 85px;
+
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+  background: rgba(0,0,0,0.85);
+
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 20;
+}
+
+#speedValue {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+#speedCircle span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ARROW */
+.arrow-wrapper {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center;
+}
+
+.arrow {
+  width: 0;
+  height: 0;
+
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-bottom: 30px solid #ff2b2b;
+
+  filter: drop-shadow(0px 8px 8px rgba(0,0,0,0.45));
+}
+/* SEARCH SUGGESTIONS */
+#suggestions {
+  position: absolute;
+  top: 62px;
+  left: 10px;
+  right: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  z-index: 11;
+  touch-action: pan-y;
+}
+
+#suggestions[hidden] {
+  display: none;
+}
+
+.sugg-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.sugg-item:last-child {
+  border-bottom: none;
+}
+
+.sugg-item:active {
+  background: #eef5ff;
+}
+
+.sugg-item .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #666;
+}
+
+.sugg-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sugg-title {
+  font-size: 15px;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sugg-sub {
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sugg-dist {
+  font-size: 12px;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.sugg-msg {
+  padding: 14px;
+  font-size: 14px;
+  color: #666;
+}
+
+.sugg-clear {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1e90ff;
+  text-align: right;
+  cursor: pointer;
+}
+
+/* LAYERS PANEL */
+#layersPanel {
+  position: absolute;
+  right: 76px;
+  bottom: 120px;
+  width: min(290px, calc(100vw - 96px));
+  max-height: 65vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 6px 14px 12px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  z-index: 12;
+  touch-action: pan-y;
+}
+
+#layersPanel[hidden] {
+  display: none;
+}
+
+#layersPanel h3 {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #777;
+}
+
+.seg {
+  display: flex;
+  background: #eee;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg button {
+  flex: 1;
+  padding: 9px 4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  color: #333;
+}
+
+.seg button.on {
+  background: #1e90ff;
+  color: white;
+}
+
+#tokenRow {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#tokenRow[hidden] {
+  display: none;
+}
+
+#tokenRow input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#tokenRow button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #1e90ff;
+  color: white;
+}
